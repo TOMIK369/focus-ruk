@@ -3,131 +3,202 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f1eb">
-  <meta name="description" content="Демонстрационное портфолио камерной студии маникюра «Фокус рук». Услуги, работы мастеров и интерактивная запись.">
-  <title>Фокус рук — студия маникюра</title>
-  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
-  <link rel="icon" href="assets/favicon.ico">
+  <title>Фокус рук — студия маникюра и ухода за руками</title>
+  <meta name="description" content="Услуги, цены, коллекция оттенков и выбор мастера. Попробуйте онлайн-запись в демонстрационной студии маникюра «Фокус рук» без ввода личных данных.">
+  <meta name="theme-color" content="#fcf7f0">
+  <link rel="canonical" href="https://tomik369.github.io/focus-ruk/">
+  <meta property="og:url" content="https://tomik369.github.io/focus-ruk/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Фокус рук — студия маникюра">
+  <meta property="og:description" content="От молочного нюда до спелой вишни. Выберите покрытие, мастера и время в демонстрационной студии.">
+  <meta property="og:image" content="https://tomik369.github.io/focus-ruk/assets/share.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Вишнёвое покрытие в палитре «Фокус рук»">
+  <link rel="icon" href="assets/cherry.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="telegram-config.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Перейти к содержанию</a>
-  <header class="header">
-    <div class="shell header-inner">
-      <a class="brand" href="#main" aria-label="Фокус рук, на главную"><span class="brand-mark" aria-hidden="true"></span><span>Фокус рук</span></a>
-      <nav class="navigation" id="navigation" aria-label="Основная навигация">
-        <a href="#services">Услуги</a><a href="#works">Работы</a><a href="#masters">Мастера</a><a href="#contacts">Контакты</a>
-      </nav>
-      <div class="header-actions">
-        <button class="header-book" type="button" data-book><span>Записаться</span><span class="diagonal" aria-hidden="true">↗</span></button>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Открыть меню"><span></span><span></span></button>
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M4.5 19.5 19.5 4.5M4.5 4.5h15v15"/></symbol>
+  <symbol id="arrow" viewBox="0 0 32 18"><path d="M1 9h29m-8-8 8 8-8 8"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M4.5 4.5l15 15m0-15-15 15"/></symbol>
+</defs></svg>
+<a class="skip" href="#services">К услугам</a>
+<header id="main">
+  <div class="shell mast">
+    <a class="brand" href="#main" aria-label="Фокус рук, к началу">
+      <img src="assets/cherry.svg" width="47" height="43" alt="">
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><i></i><i></i></button>
+    <nav id="navigation" aria-label="Навигация">
+      <a href="#services">Услуги и цены</a>
+      <a href="#works">Галерея</a>
+      <a href="#masters">Мастера</a>
+      <a href="#contacts">Студия</a>
+    </nav>
+    <button class="reserve" data-book type="button">Онлайн-запись <svg aria-hidden="true"><use href="#ne"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="cover" aria-labelledby="name">
+    <div class="intro">
+      <p class="label">Студия маникюра</p>
+      <h1 id="name">Фокус <span>рук</span></h1>
+      <div class="intro-copy">
+        <p>От молочного нюда до&nbsp;спелой вишни. Выберите оттенок, мастера и&nbsp;удобное время.</p>
+        <div class="actions">
+          <button type="button" class="button" data-book>Записаться <svg aria-hidden="true" class="arrow"><use href="#arrow"/></svg></button>
+          <a class="text-link" href="#services">Услуги и цены</a>
+        </div>
       </div>
     </div>
-  </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="shell hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow"><span class="rule"></span> Студия маникюра <span class="dot">·</span> Демо</p>
-          <h1 id="hero-title">Красота<br><em>в деталях.</em></h1>
-          <p class="intro">Бережный маникюр, тонкие покрытия и&nbsp;время для&nbsp;себя в&nbsp;камерной студии «Фокус рук».</p>
-          <div class="hero-actions">
-            <button type="button" class="button button-primary" data-book>Выбрать время <span aria-hidden="true">↗</span></button>
-            <a class="text-link" href="#works">Смотреть работы <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-        <figure class="hero-photo">
-          <img src="assets/hero.webp" srcset="assets/hero-mobile.webp 700w, assets/hero.webp 1120w" sizes="(max-width: 730px) 100vw, (max-width: 1636px) 45vw, 731px" alt="Крупный план рук с маникюром из визуальной коллекции студии" width="1120" height="967" fetchpriority="high">
+    <picture class="hero-image">
+      <source media="(max-width: 700px)" srcset="assets/cherries-small.webp">
+      <img src="assets/cherries.webp" alt="Глянцевый маникюр в цвет спелой вишни и две ягоды в руке" width="1254" height="1254" fetchpriority="high">
+    </picture>
+  </section>
+  <section id="services" class="shell services section" aria-labelledby="service-heading">
+    <div class="section-head">
+      <h2 id="service-heading">Услуги и&nbsp;цены</h2>
+      <div class="filters" role="group" aria-label="Показать услуги">
+        <button type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button type="button" data-filter="manicure" aria-pressed="false">Маникюр</button>
+        <button type="button" data-filter="cover" aria-pressed="false">Покрытие</button>
+        <button type="button" data-filter="care" aria-pressed="false">Уход</button>
+      </div>
+    </div>
+    <ul class="price-list">
+      <li data-kind="manicure" data-service="classic" data-minutes="60" data-price="2200">
+        <div><h3>Маникюр без покрытия</h3><p>Форма ногтей, обработка кутикулы и&nbsp;полировка</p></div>
+        <span class="time">60 мин</span><strong>2 200 ₽</strong>
+        <button type="button" class="reserve" data-book="classic" aria-label="Записаться на маникюр без покрытия">Записаться <svg aria-hidden="true"><use href="#ne"/></svg></button>
+      </li>
+      <li data-kind="cover" data-service="polish" data-minutes="90" data-price="3400">
+        <div><h3>Маникюр с гель-лаком</h3><p>Маникюр и&nbsp;однотонное покрытие</p></div>
+        <span class="time">90 мин</span><strong>3 400 ₽</strong>
+        <button type="button" class="reserve" data-book="polish" aria-label="Записаться на маникюр с гель-лаком">Записаться <svg aria-hidden="true"><use href="#ne"/></svg></button>
+      </li>
+      <li data-kind="cover" data-service="french" data-minutes="105" data-price="3900">
+        <div><h3>Тонкий френч</h3><p>Маникюр, база и&nbsp;тонкая линия от&nbsp;руки</p></div>
+        <span class="time">105 мин</span><strong>3 900 ₽</strong>
+        <button type="button" class="reserve" data-book="french" aria-label="Записаться на тонкий френч">Записаться <svg aria-hidden="true"><use href="#ne"/></svg></button>
+      </li>
+      <li data-kind="care" data-service="spa" data-minutes="45" data-price="1800">
+        <div><h3>Спа-уход для рук</h3><p>Мягкий пилинг, маска и&nbsp;массаж рук</p></div>
+        <span class="time">45 мин</span><strong>1 800 ₽</strong>
+        <button type="button" class="reserve" data-book="spa" aria-label="Записаться на спа-уход для рук">Записаться <svg aria-hidden="true"><use href="#ne"/></svg></button>
+      </li>
+    </ul>
+    <p class="footnote">Демонстрационная студия. Цены для примера, запись без оплаты.</p>
+  </section>
+  <section id="works" class="gallery" aria-labelledby="looks-heading">
+    <div class="shell section">
+      <div class="section-head">
+        <h2 id="looks-heading">Палитра студии</h2>
+        <p>Откройте понравившийся образ, чтобы рассмотреть детали и&nbsp;выбрать его для записи.</p>
+      </div>
+      <div class="portfolio">
+        <figure>
+          <button type="button" data-photo="polish" class="look" aria-label="Увеличить фото, молочный нюд"><img loading="lazy" decoding="async" src="assets/work-01.webp" alt="Нежное молочное покрытие на фоне светлого трикотажа" width="736" height="488"></button>
+          <figcaption>Молочный нюд</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-photo="polish" class="look" aria-label="Увеличить фото, спелая вишня"><img loading="lazy" decoding="async" src="assets/work-02.webp" alt="Глянцевый вишнёвый маникюр" width="736" height="488"></button>
+          <figcaption>Спелая вишня</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-photo="french" class="look" aria-label="Увеличить фото, тонкий френч"><img loading="lazy" decoding="async" src="assets/work-03.webp" alt="Светлая линия френча на кончиках ногтей" width="736" height="490"></button>
+          <figcaption>Тонкий френч</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-photo="polish" class="look" aria-label="Увеличить фото, мерцающая шампань"><img loading="lazy" decoding="async" src="assets/work-04.webp" alt="Покрытие оттенка шампанского с мягким мерцанием" width="736" height="490"></button>
+          <figcaption>Мерцающая шампань</figcaption>
         </figure>
       </div>
-    </section>
-    <section class="section services shell" id="services" aria-labelledby="services-title">
-      <div class="services-intro">
-        <p class="eyebrow"><span class="rule"></span> Прайс-лист</p>
-        <h2 id="services-title">Услуги <br>студии</h2>
-        <p class="section-description">Выберите уход, покрытие или комплекс. Стоимость и время указаны для одного визита.</p>
-      </div>
-      <div class="services-list">
-        <div class="filters" role="group" aria-label="Категории услуг">
-          <button type="button" data-filter="all" aria-pressed="true">Все</button>
-          <button type="button" data-filter="manicure" aria-pressed="false">Маникюр</button>
-          <button type="button" data-filter="cover" aria-pressed="false">Покрытие</button>
-          <button type="button" data-filter="care" aria-pressed="false">Уход</button>
-        </div>
-        <ul class="price-list">
-          <li data-kind="manicure" data-service="classic" data-minutes="60" data-price="2200">
-            <div><h3>Маникюр без покрытия</h3><p>Обработка кутикулы и форма ногтей · 60 мин</p></div><div class="price-action"><span>2 200 ₽</span><button type="button" data-book="classic" aria-label="Записаться на маникюр без покрытия">↗</button></div>
-          </li>
-          <li data-kind="cover" data-service="polish" data-minutes="90" data-price="3400">
-            <div><h3>Маникюр с гель-лаком</h3><p>Маникюр и однотонное покрытие · 90 мин</p></div><div class="price-action"><span>3 400 ₽</span><button type="button" data-book="polish" aria-label="Записаться на маникюр с гель-лаком">↗</button></div>
-          </li>
-          <li data-kind="cover" data-service="french" data-minutes="105" data-price="3900">
-            <div><h3>Тонкий френч</h3><p>Маникюр, база и ручная прорисовка · 105 мин</p></div><div class="price-action"><span>3 900 ₽</span><button type="button" data-book="french" aria-label="Записаться на тонкий френч">↗</button></div>
-          </li>
-          <li data-kind="care" data-service="spa" data-minutes="45" data-price="1800">
-            <div><h3>Спа-уход для рук</h3><p>Мягкий пилинг, маска и массаж · 45 мин</p></div><div class="price-action"><span>1 800 ₽</span><button type="button" data-book="spa" aria-label="Записаться на спа-уход для рук">↗</button></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-    <section class="gallery-section" id="works" aria-labelledby="works-title">
-      <div class="shell section">
-        <div class="section-head">
-          <div><p class="eyebrow"><span class="rule"></span> Галерея</p><h2 id="works-title">Наши работы</h2></div>
-          <p class="gallery-hint">Нажмите на фото, чтобы рассмотреть детали.</p>
-        </div>
-        <div class="gallery-grid">
-          <figure><button class="gallery-item" type="button" data-photo aria-label="Увеличить фото первой работы"><img loading="lazy" decoding="async" src="assets/work-01.webp" alt="Молочное нюдовое покрытие крупным планом" width="736" height="488"><span aria-hidden="true">↗</span></button><figcaption>Молочный нюд</figcaption></figure>
-          <figure><button class="gallery-item" type="button" data-photo aria-label="Увеличить фото второй работы"><img loading="lazy" decoding="async" src="assets/work-02.webp" alt="Глянцевое бордовое покрытие на ногтях" width="736" height="488"><span aria-hidden="true">↗</span></button><figcaption>Винный глянец</figcaption></figure>
-          <figure><button class="gallery-item" type="button" data-photo aria-label="Увеличить фото третьей работы"><img loading="lazy" decoding="async" src="assets/work-03.webp" alt="Тонкая светлая линия френча на кончиках ногтей" width="736" height="490"><span aria-hidden="true">↗</span></button><figcaption>Тонкий френч</figcaption></figure>
-          <figure><button class="gallery-item" type="button" data-photo aria-label="Увеличить фото четвёртой работы"><img loading="lazy" decoding="async" src="assets/work-04.webp" alt="Покрытие оттенка шампанского с мягким мерцанием" width="736" height="490"><span aria-hidden="true">↗</span></button><figcaption>Мерцающая шампань</figcaption></figure>
-        </div>
-      </div>
-    </section>
-    <section class="section shell masters" id="masters" aria-labelledby="masters-title">
-      <div class="services-intro">
-        <p class="eyebrow"><span class="rule"></span> Команда</p><h2 id="masters-title">Мастера <br>«Фокус рук»</h2>
-        <p class="section-description">У каждого мастера свой почерк. Выберите того, с кем хочется попробовать новый образ.</p>
-      </div>
-      <div class="master-grid">
-        <article class="master-card"><img src="assets/master-01.webp" loading="lazy" decoding="async" alt="Образ мастера Анны в демонстрационной студии" width="483" height="510"><h3>Анна</h3><p>Чистая форма, нюд и тонкий френч.</p><button class="text-link" type="button" data-book data-master="anna">Записаться к Анне <span aria-hidden="true">↗</span></button></article>
-        <article class="master-card"><img src="assets/master-02.webp" loading="lazy" decoding="async" alt="Образ мастера Веры в демонстрационной студии" width="483" height="510"><h3>Вера</h3><p>Глубокие оттенки и мягкий уход.</p><button class="text-link" type="button" data-book data-master="vera">Записаться к Вере <span aria-hidden="true">↗</span></button></article>
-      </div>
-    </section>
-    <section class="contact-section" id="contacts" aria-labelledby="contacts-title">
-      <div class="contact-grid shell">
-        <div class="contact-copy"><p class="eyebrow"><span class="rule"></span> Контакты</p><h2 id="contacts-title">В гостях<br><em>у «Фокус рук»</em></h2>
-          <dl class="contact-details"><div><dt>Адрес в макете</dt><dd>Москва, вымышленный квартал</dd></div><div><dt>Часы студии</dt><dd>Ежедневно, 10:00–20:00</dd></div><div><dt>Пример почты</dt><dd>studio@example.invalid</dd></div></dl>
-          <div class="contact-actions">
-            <button class="button button-light" type="button" data-book>Выбрать время <span aria-hidden="true">↗</span></button>
-            <a class="button button-telegram" data-telegram-book target="_blank" rel="noopener noreferrer" hidden>Запись в Telegram</a>
-          </div>
-        </div>
-        <img class="studio-photo" loading="lazy" decoding="async" src="assets/studio.webp" alt="Интерьер демонстрационной студии маникюра" width="1360" height="452">
-      </div>
-    </section>
-  </main>
-  <footer class="footer"><div class="shell footer-inner"><a href="#main" class="brand" aria-label="Фокус рук, к началу"><span class="brand-mark" aria-hidden="true"></span><span>Фокус рук</span></a><p>Демонстрационный проект · Студия и контакты вымышлены</p><a class="back-top" href="#main">Наверх <span aria-hidden="true">↑</span></a></div></footer>
-  <dialog class="booking-dialog" id="booking" aria-labelledby="booking-title">
-    <div class="dialog-wrap">
-      <button class="close" type="button" data-close aria-label="Закрыть окно">×</button>
-      <p class="eyebrow"><span class="rule"></span> Демонстрационная запись</p><h2 id="booking-title" tabindex="-1">Выберите визит</h2>
-      <form method="dialog" id="booking-form">
-        <p class="form-intro">Попробуйте запись. Контактные данные не нужны. Выбор действует только на этой странице.</p>
-        <label>Услуга<select id="service-choice" name="service" required></select></label>
-        <div class="form-pair"><label>Мастер<select id="master-choice" name="master" required><option value="anna">Анна</option><option value="vera">Вера</option></select></label><label>Дата<input type="date" name="date" id="date-choice" required></label></div>
-        <fieldset><legend>Время начала</legend><div class="slot-grid" id="slots"></div></fieldset>
-        <p class="form-status" role="status" id="form-status"></p>
-        <button class="button button-primary" type="submit">Подтвердить демозапись <span aria-hidden="true">↗</span></button>
-        <a class="text-link booking-telegram" id="booking-telegram" target="_blank" rel="noopener noreferrer" hidden>Открыть услугу в Telegram</a>
-      </form>
-      <div id="confirmation" hidden><p class="confirmation-summary"></p><p class="form-intro">Это демонстрация. Студия не получала заявку, личные данные не передавались.</p><button type="button" class="button button-primary" data-close>Готово <span aria-hidden="true">✓</span></button></div>
     </div>
-  </dialog>
-  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
-    <div class="lightbox-wrap"><button type="button" class="close" data-close aria-label="Закрыть фотографию">×</button><img id="lightbox-photo" alt=""><div class="lightbox-controls"><button type="button" id="prev" aria-label="Предыдущая работа">←</button><h2 id="lightbox-title" aria-live="polite"></h2><button type="button" id="next" aria-label="Следующая работа">→</button></div></div>
-  </dialog>
-</body>
-</html>
+  </section>
+  <section id="masters" class="shell section team" aria-labelledby="masters-heading">
+    <div>
+      <h2 id="masters-heading">Мастера</h2>
+      <p>Выберите, с&nbsp;кем хотите попробовать новый образ. В&nbsp;записи можно сравнить свободное время у&nbsp;обоих мастеров.</p>
+    </div>
+    <article>
+      <img src="assets/master-01.webp" loading="lazy" decoding="async" alt="Портрет Анны, персонажа демостудии" width="483" height="510">
+      <h3>Анна</h3><p>Естественная форма, нюд и&nbsp;тонкий френч.</p>
+      <button class="reserve" type="button" data-book data-master="anna">Записаться к Анне <svg aria-hidden="true"><use href="#ne"/></svg></button>
+    </article>
+    <article>
+      <img src="assets/master-02.webp" loading="lazy" decoding="async" alt="Портрет Веры, персонажа демостудии" width="483" height="510">
+      <h3>Вера</h3><p>Глубокие оттенки и&nbsp;мягкий уход за&nbsp;руками.</p>
+      <button class="reserve" type="button" data-book data-master="vera">Записаться к Вере <svg aria-hidden="true"><use href="#ne"/></svg></button>
+    </article>
+  </section>
+  <section id="contacts" class="studio" aria-labelledby="studio-heading">
+    <div class="shell">
+      <img class="space" src="assets/studio.webp" alt="Светлый интерьер демонстрационной студии маникюра с панорамными окнами" loading="lazy" decoding="async" width="1360" height="452">
+      <div class="studio-body">
+        <h2 id="studio-heading">Время для себя</h2>
+        <div><p>Ежедневно с&nbsp;10:00 до&nbsp;20:00 по&nbsp;Москве</p><p class="footnote">Демонстрационное расписание на&nbsp;две недели</p></div>
+        <button class="button" type="button" data-book>Выбрать время <svg aria-hidden="true" class="arrow"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="shell">
+    <div class="credits">
+      <div><h2>Хотите сайт для своей студии?</h2>
+        <p>Я Матвей, разработчик этого сайта. Бесплатно покажу на&nbsp;прототипе, как может выглядеть ваша студия онлайн. Полноценная разработка оплачивается отдельно.</p>
+      </div>
+      <a href="https://t.me/matveydigital_studio" class="button" target="_blank" rel="noopener noreferrer">Получить бесплатное демо <svg aria-hidden="true"><use href="#ne"/></svg></a>
+    </div>
+    <div class="colophon">
+      <a class="back" href="../matvey-digital/#projects">Портфолио Матвея <svg aria-hidden="true"><use href="#ne"/></svg></a>
+      <p>«Фокус рук» — демонстрационный проект. Студия и&nbsp;мастера вымышлены.</p>
+      <a class="top" href="#main">Наверх <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="booking" aria-labelledby="booking-title">
+  <div class="paper">
+    <button class="close" type="button" data-close aria-label="Закрыть запись"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="booking-title" tabindex="-1">Онлайн-запись</h2>
+    <form method="dialog" id="booking-form">
+      <p class="notice">Демонстрация без оплаты и&nbsp;контактных данных. Запись видна только вам до&nbsp;перезагрузки страницы.</p>
+      <label>Услуга<select id="service-choice" name="service" required></select></label>
+      <div id="look-choice" hidden><img alt="" width="58" height="46"><p></p><button type="button" aria-label="Убрать выбранный образ"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+      <div class="pair">
+        <label>Мастер<select id="master-choice" name="master" required><option value="anna">Анна</option><option value="vera">Вера</option></select></label>
+        <label>Дата<input type="date" name="date" id="date-choice" required></label>
+      </div>
+      <fieldset><legend>Время начала <span>по Москве</span></legend><div class="times" id="slots"></div></fieldset>
+      <div class="total" id="price" aria-live="polite"></div>
+      <p role="status" id="form-status"></p>
+      <button class="button" type="submit">Подтвердить демозапись <svg aria-hidden="true" class="arrow"><use href="#arrow"/></svg></button>
+      <a class="text-link demo-bot" id="booking-telegram" target="_blank" rel="noopener noreferrer" hidden>Посмотреть услугу в демо-боте Telegram <svg aria-hidden="true"><use href="#ne"/></svg></a>
+    </form>
+    <div id="confirmation" hidden>
+      <p class="confirmation-summary"></p>
+      <p>Это пример. В студию ничего не отправлено. Выбранное время занято до перезагрузки страницы.</p>
+      <button type="button" class="button" data-close>Готово</button>
+      <a class="text-link demo-bot" data-telegram-book target="_blank" rel="noopener noreferrer" hidden>Пример бота записи в Telegram <svg aria-hidden="true"><use href="#ne"/></svg></a>
+    </div>
+  </div>
+</dialog>
+<dialog id="lightbox" aria-labelledby="lightbox-title">
+  <div class="photo-frame">
+    <button class="close" type="button" data-close aria-label="Закрыть фотографию"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <img id="lightbox-photo" alt="">
+    <div class="controls">
+      <button type="button" class="prev" id="prev" aria-label="Предыдущая работа"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <h2 id="lightbox-title" aria-live="polite"></h2>
+      <button type="button" id="next" aria-label="Следующая работа"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <button type="button" class="button" id="book-look">Записаться с этим образом <svg aria-hidden="true" class="arrow"><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
+</body></html>

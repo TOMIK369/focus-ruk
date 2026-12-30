@@ -1,212 +1,199 @@
-"use strict";
-
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".navigation");
-
-function setMenu(open) {
-  navigation.classList.toggle("open", open);
-  menuButton.setAttribute("aria-expanded", String(open));
-  menuButton.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
-}
-
-menuButton.addEventListener("click", () => {
-  const open = menuButton.getAttribute("aria-expanded") !== "true";
-  setMenu(open);
-  if (open) navigation.querySelector("a").focus();
-});
-navigation.addEventListener("click", () => setMenu(false));
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
-    setMenu(false);
-    menuButton.focus();
+'use strict';
+(() => {
+  const q = sel => document.querySelector(sel);
+  const all = sel => [...document.querySelectorAll(sel)];
+  if (location.protocol === 'file:') q('.back').href = '../matvey-digital/index.html#projects';
+  const menu = q('.menu-toggle'), header = q('header');
+  const menuOpen = () => menu.getAttribute('aria-expanded') === 'true';
+  function navigation(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    if (open) q('nav a').focus({preventScroll:true});
   }
-});
-window.matchMedia("(min-width: 731px)").addEventListener("change", () => setMenu(false));
-
-const serviceRows = [...document.querySelectorAll("[data-service]")];
-const filters = [...document.querySelectorAll("[data-filter]")];
-filters.forEach(filter => filter.addEventListener("click", () => {
-  filters.forEach(button => button.setAttribute("aria-pressed", String(button === filter)));
-  serviceRows.forEach(row => {
-    row.hidden = filter.dataset.filter !== "all" && row.dataset.kind !== filter.dataset.filter;
+  menu.addEventListener('click', () => navigation(!menuOpen()));
+  document.addEventListener('click', e => {
+    if (menuOpen() && !menu.contains(e.target)) navigation(false);
   });
-}));
-
-const booking = document.querySelector("#booking");
-const form = document.querySelector("#booking-form");
-const title = document.querySelector("#booking-title");
-const confirmation = document.querySelector("#confirmation");
-const serviceChoice = document.querySelector("#service-choice");
-const bookingTelegram = document.querySelector("#booking-telegram");
-const telegramName = typeof OPAL_TELEGRAM_BOT_NAME === "string" ? OPAL_TELEGRAM_BOT_NAME.trim() : "";
-const telegramBot = /^[a-z][a-z0-9_]{4,31}$/i.test(telegramName) ? "https://t.me/" + telegramName : "";
-const masterChoice = document.querySelector("#master-choice");
-const dateChoice = document.querySelector("#date-choice");
-const slots = document.querySelector("#slots");
-const message = document.querySelector("#form-status");
-const times = ["10:00", "12:00", "14:00", "16:00", "18:00"];
-const usedSlots = [];
-const priceFormat = new Intl.NumberFormat("ru-RU");
-const dateFormat = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric" });
-
-const services = new Map(serviceRows.map(row => {
-  const { service, minutes, price } = row.dataset;
-  const name = row.querySelector("h3").textContent;
-  const details = { name, minutes: Number(minutes), price: Number(price) };
-  serviceChoice.add(new Option(name + " · " + priceFormat.format(details.price) + " ₽", service));
-  return [service, details];
-}));
-
-function syncTelegramBookingLink() {
-  if (!telegramBot) return;
-  const selected = serviceChoice.value;
-  const payload = services.has(selected) ? "service_" + selected : "book";
-  bookingTelegram.href = telegramBot + "?start=" + encodeURIComponent(payload);
-  bookingTelegram.hidden = false;
-}
-
-if (telegramBot) {
-  const telegramLink = document.querySelector("[data-telegram-book]");
-  telegramLink.href = telegramBot + "?start=book";
-  telegramLink.hidden = false;
-  serviceChoice.addEventListener("change", syncTelegramBookingLink);
-}
-
-function localDayAfter(days) {
-  const date = new Date();
-  date.setHours(12, 0, 0, 0);
-  date.setDate(date.getDate() + days);
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return date.getFullYear() + "-" + month + "-" + day;
-}
-
-function selectedDateIsValid() {
-  return dateChoice.value !== "" && dateChoice.value >= dateChoice.min && dateChoice.value <= dateChoice.max;
-}
-
-function isAvailable(time) {
-  return selectedDateIsValid() && times.includes(time) && !usedSlots.some(slot =>
-    slot.date === dateChoice.value && slot.master === masterChoice.value && slot.time === time
-  );
-}
-
-function renderSlots() {
-  slots.replaceChildren();
-  message.textContent = "";
-  let availableCount = 0;
-  times.forEach(time => {
-    const label = document.createElement("label");
-    const input = document.createElement("input");
-    const caption = document.createElement("span");
-    label.className = "slot";
-    input.type = "radio";
-    input.name = "slot";
-    input.value = time;
-    input.required = true;
-    input.disabled = !isAvailable(time);
-    caption.textContent = time;
-    label.append(input, caption);
-    slots.append(label);
-    if (!input.disabled) availableCount++;
+  document.addEventListener('focusin', e => {
+    if (menuOpen() && !header.contains(e.target)) navigation(false);
   });
-  if (!selectedDateIsValid()) {
-    message.textContent = "Выберите дату в пределах ближайших двух недель, начиная с завтра.";
-  } else if (availableCount === 0) {
-    message.textContent = "Для этой даты у мастера нет свободного времени. Выберите другую дату или мастера.";
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menuOpen()) { navigation(false); menu.focus(); }
+  });
+  matchMedia('(min-width:701px)').addEventListener('change', () => navigation(false));
+
+  const openers = new WeakMap();
+  function show(dialog, trigger) {
+    navigation(false);
+    openers.set(dialog,trigger);
+    dialog.showModal();
+    dialog.scrollTop = 0;
   }
-  form.querySelector("[type=submit]").disabled = availableCount === 0;
-}
+  all('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+  all('dialog').forEach(dialog => {
+    dialog.addEventListener('click', e => {
+      if (e.target !== dialog) return;
+      const b = dialog.getBoundingClientRect();
+      if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      if (!document.querySelector('dialog[open]')) openers.get(dialog)?.focus({preventScroll:true});
+    });
+  });
+  const rows = all('[data-service]'), filters = all('[data-filter]');
+  filters.forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    filters.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+    rows.forEach(row => row.hidden = filter !== 'all' && row.dataset.kind !== filter);
+  }));
 
-const openers = new WeakMap();
-function openDialog(dialog, trigger) {
-  setMenu(false);
-  openers.set(dialog, trigger);
-  dialog.showModal();
-}
-
-document.querySelectorAll("[data-book]").forEach(button => {
-  button.addEventListener("click", () => {
+  const booking = q('#booking'), form = q('#booking-form'), confirmation = q('#confirmation');
+  const service = q('#service-choice'), master = q('#master-choice'), day = q('#date-choice');
+  const slots = q('#slots'), status = q('#form-status'), submit = q('button[type=submit]');
+  const total = q('#price'), timeList = ['10:00','12:00','14:00','16:00','18:00'];
+  const services = new Map(), taken = new Set(), masters = new Set([...master.options].map(opt=> opt.value));
+  for (const row of rows) {
+    const data = row.dataset, label = row.querySelector('h3').textContent;
+    const meta = {label, duration:row.querySelector('.time').textContent, price:row.querySelector('strong').textContent};
+    services.set(data.service,meta);
+    service.add(new Option(label,data.service));
+  }
+  const botName = typeof OPAL_TELEGRAM_BOT_NAME === 'string' ? OPAL_TELEGRAM_BOT_NAME.trim() : '';
+  const demoBot = /^[a-z][a-z0-9_]{2,28}bot$/i.test(botName) ? 'https://t.me/'+botName+'?start=' : '';
+  if (demoBot) {
+    q('[data-telegram-book]').href = demoBot+'book';
+    q('[data-telegram-book]').hidden = false;
+  }
+  const isoMoscow = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'});
+  const readable = new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric'});
+  function range() {
+    const now = Date.now();
+    day.min = isoMoscow.format(now+86400000);
+    day.max = isoMoscow.format(now+14*86400000);
+  }
+  const validDay = () => !!day.value && day.value >= day.min && day.value <= day.max && day.validity.valid;
+  const slotKey = time => [day.value,master.value,time].join('/');
+  function free(time) {
+    return validDay() && masters.has(master.value) && timeList.includes(time) && !taken.has(slotKey(time));
+  }
+  function refreshSlots() {
+    status.textContent = '';
+    slots.replaceChildren();
+    let count = 0;
+    for (const time of timeList) {
+      const label = document.createElement('label'), radio = document.createElement('input'), name = document.createElement('span');
+      radio.type='radio'; radio.name='slot'; radio.value=time; radio.required=true; radio.disabled=!free(time);
+      name.textContent=time;
+      if (!radio.disabled) count++;
+      else radio.setAttribute('aria-label', time+' — недоступно');
+      label.append(radio,name);
+      slots.append(label);
+    }
+    submit.disabled = count === 0;
+    if (!validDay()) status.textContent = 'Выберите дату в течение ближайших двух недель, начиная с завтра.';
+    else if (!count) status.textContent = 'На эту дату нет свободного времени. Выберите другой день или мастера.';
+  }
+  let look = null;
+  const chosen = q('#look-choice');
+  function choose(photo) {
+    look = photo;
+    chosen.hidden = !look;
+    if (look) {
+      chosen.querySelector('img').src = look.src;
+      chosen.querySelector('p').textContent = look.label;
+    }
+  }
+  chosen.querySelector('button').addEventListener('click', () => { choose(null); service.focus(); });
+  function serviceSummary() {
+    const selected = services.get(service.value);
+    submit.disabled = !selected || !slots.querySelector('input:not(:disabled)');
+    total.textContent = selected ? selected.duration + '  ·  ' + selected.price : '';
+    if (look && look.service !== service.value) choose(null);
+    const bot = q('#booking-telegram');
+    bot.hidden = !demoBot || !selected;
+    if (!bot.hidden) bot.href = demoBot + 'service_' + encodeURIComponent(service.value);
+  }
+  function book(trigger,photo) {
+    const {book:target,master:requested} = trigger.dataset;
     form.reset();
-    title.textContent = "Выберите визит";
-    confirmation.hidden = true;
     form.hidden = false;
-    serviceChoice.value = button.dataset.book || serviceRows[0].dataset.service;
-    syncTelegramBookingLink();
-    masterChoice.value = button.dataset.master || "anna";
-    dateChoice.min = localDayAfter(1);
-    dateChoice.max = localDayAfter(14);
-    dateChoice.value = dateChoice.min;
-    renderSlots();
-    openDialog(booking, button);
-    serviceChoice.focus();
-  });
-});
-
-masterChoice.addEventListener("change", renderSlots);
-dateChoice.addEventListener("input", renderSlots);
-dateChoice.addEventListener("change", renderSlots);
-form.addEventListener("submit", event => {
-  event.preventDefault();
-  const time = new FormData(form).get("slot");
-  if (!isAvailable(time)) {
-    renderSlots();
-    message.textContent = "Выберите доступное время для записи.";
-    return;
+    confirmation.hidden = true;
+    q('#booking-title').textContent = 'Онлайн-запись';
+    service.value = photo?.service || (services.has(target) ? target : 'classic');
+    master.value = masters.has(requested) ? requested : 'anna';
+    choose(photo || null);
+    range(); day.value = day.min;
+    refreshSlots(); serviceSummary();
+    show(booking,trigger);
   }
-  usedSlots.push({ date: dateChoice.value, master: masterChoice.value, time });
-  const service = services.get(serviceChoice.value);
-  const date = new Date(dateChoice.value + "T12:00:00");
-  const master = masterChoice.selectedOptions[0].textContent;
-  title.textContent = "Демозапись готова";
-  confirmation.querySelector(".confirmation-summary").textContent =
-    dateFormat.format(date) + ", " + time + " · " + master + ". " + service.name + " · " +
-    service.minutes + " мин · " + priceFormat.format(service.price) + " ₽.";
-  form.hidden = true;
-  confirmation.hidden = false;
-  title.focus();
-});
-
-const lightbox = document.querySelector("#lightbox");
-const photos = [...document.querySelectorAll("[data-photo]")];
-const largePhoto = document.querySelector("#lightbox-photo");
-const photoTitle = document.querySelector("#lightbox-title");
-let activePhoto = 0;
-
-function showPhoto(index) {
-  activePhoto = (index + photos.length) % photos.length;
-  const button = photos[activePhoto];
-  const image = button.querySelector("img");
-  largePhoto.src = image.src;
-  largePhoto.alt = image.alt;
-  photoTitle.textContent = button.closest("figure").querySelector("figcaption").textContent;
-}
-
-photos.forEach((button, index) => {
-  button.addEventListener("click", () => {
-    showPhoto(index);
-    openDialog(lightbox, button);
-  });
-});
-document.querySelector("#prev").addEventListener("click", () => showPhoto(activePhoto - 1));
-document.querySelector("#next").addEventListener("click", () => showPhoto(activePhoto + 1));
-lightbox.addEventListener("keydown", event => {
-  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+  all('[data-book]').forEach(btn => btn.addEventListener('click', () => book(btn)));
+  service.addEventListener('change', serviceSummary);
+  master.addEventListener('change', refreshSlots);
+  day.addEventListener('change', refreshSlots);
+  day.addEventListener('input', refreshSlots);
+  form.addEventListener('submit', event => {
     event.preventDefault();
-    showPhoto(activePhoto + (event.key === "ArrowLeft" ? -1 : 1));
-  }
-});
+    const time = new FormData(form).get('slot'), selected = services.get(service.value);
+    range();
+    if (!selected || !free(time)) {
+      refreshSlots(); serviceSummary();
+      if (!status.textContent) status.textContent = 'Выберите доступную услугу и время.';
+      return;
+    }
+    taken.add(slotKey(time));
+    q('#booking-title').textContent = 'Демозапись готова';
+    q('.confirmation-summary').textContent = [
+      readable.format(new Date(day.value + 'T12:00:00+03:00')) + ', ' + time + ' мск',
+      'Мастер — '+master.selectedOptions[0].textContent,
+      selected.label + (look && look.label !== selected.label ? ' · '+look.label : ''),
+      selected.duration+' · '+selected.price
+    ].join('\n');
+    form.hidden = true;
+    confirmation.hidden = false;
+    booking.scrollTop = 0;
+    q('#booking-title').focus({preventScroll:true});
+  });
 
-document.querySelectorAll("[data-close]").forEach(button => {
-  button.addEventListener("click", () => button.closest("dialog").close());
-});
-document.querySelectorAll("dialog").forEach(dialog => {
-  dialog.addEventListener("click", event => {
-    if (event.target !== dialog) return;
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
-      dialog.close();
+  const viewer = q('#lightbox'), large = q('#lightbox-photo'), title = q('#lightbox-title');
+  const photos = all('[data-photo]').map(button => ({
+    button, service:button.dataset.photo, label:button.parentElement.querySelector('figcaption').textContent,
+    alt:button.querySelector('img').alt, src:button.querySelector('img').src
+  }));
+  let index = 0, touch;
+  function showPhoto(n) {
+    index = (n+photos.length)%photos.length;
+    const photo = photos[index];
+    large.alt = photo.alt; large.src = photo.src;
+    title.textContent = photo.label;
+  }
+  photos.forEach((photo,i) => {
+    photo.button.addEventListener('click', () => {
+      showPhoto(i);
+      show(viewer,photo.button);
+    });
+    photo.button.parentElement.querySelector('figcaption').addEventListener('click', () => photo.button.click());
+  });
+  q('#prev').addEventListener('click', () => showPhoto(index-1));
+  q('#next').addEventListener('click', () => showPhoto(index+1));
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft'||event.key === 'ArrowRight') {
+      event.preventDefault(); showPhoto(index + (event.key === 'ArrowLeft' ? -1 : 1));
     }
   });
-  dialog.addEventListener("close", () => openers.get(dialog)?.focus());
-});
+  large.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.pointerType==='touch') touch = {id:event.pointerId,x:event.clientX,y:event.clientY};
+  });
+  large.addEventListener('pointercancel', () => {touch = null});
+  large.addEventListener('pointerup', event => {
+    if (touch && touch.id===event.pointerId) {
+      const dx=event.clientX-touch.x, dy=event.clientY-touch.y;
+      if (Math.abs(dx)>40 && Math.abs(dx)>1.5*Math.abs(dy)) showPhoto(index+(dx<0?1:-1));
+      touch=null;
+    }
+  });
+  q('#book-look').addEventListener('click', () => {
+    const owner = openers.get(viewer);
+    viewer.close();
+    book(owner,photos[index]);
+  });
+})();
